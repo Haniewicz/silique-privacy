@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silique — Polityka prywatności / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         line-height: 1.65; background: #f7f7f9; color: #1d1d20; }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  h2 { font-size: 1.12rem; margin: 30px 0 8px; }
+  p, li { font-size: 0.98rem; }
+  .meta { color: #5c5c66; font-size: 0.9rem; }
+  .lang { margin-top: 44px; padding-top: 24px; border-top: 1px solid #d8d8de; }
+  code { font-size: 0.92em; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #17171a; color: #e8e8ec; }
+    .meta { color: #a5a5b0; }
+    .lang { border-top-color: #35353c; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Silique — Polityka prywatności</h1>
+  <div class="meta">Wersja 1.0 · obowiązuje od 2026-12-07</div>
+</header>
+
+<p>Silique to aplikacja do prywatnych notatek Markdown: szyfruje notatki na urządzeniu
+i nie wymaga konta. Ta polityka wyjaśnia, jakie dane są przetwarzane i w jaki sposób.</p>
+
+<h2>1. Administrator danych</h2>
+<p>Administratorem danych w zakresie kontaktów i treści tej strony jest Kamil Haniewicz,
+deweloper aplikacji Silique. Kontakt: <span id="contact-pl">[DO POTWIERDZENIA: adres e-mail]</span>.</p>
+<p>Notatki użytkownika są danymi przechowywanymi lokalnie; deweloper nie ma do nich dostępu
+i nie jest ich administratorem.</p>
+
+<h2>2. Jakie dane przetwarza aplikacja</h2>
+<ul>
+  <li><strong>Notatki, foldery, obrazy i ustawienia</strong> — zapisywane na urządzeniu
+      w formie zaszyfrowanej (szyfrowanie end-to-end; klucze pozostają na urządzeniu,
+      chronione przez systemowy magazyn kluczy: Android Keystore, macOS Keychain,
+      Windows DPAPI lub Linux Secret Service). Deweloper nie otrzymuje tych danych.</li>
+  <li><strong>Konto i serwer są opcjonalne.</strong> W wersji publikowanej w Google Play
+      deweloper nie prowadzi publicznego serwera kont. Synchronizacja jest możliwa tylko
+      z serwerem wskazanym przez użytkownika (np. własnym); operatorem takiego serwera
+      jest użytkownik lub inna wybrana przez niego osoba.</li>
+  <li><strong>Brak reklam i brak śledzenia.</strong> Aplikacja nie zawiera reklam ani
+      zestawów SDK analitycznych, nie tworzy profili i nie przekazuje danych o aktywności.</li>
+  <li><strong>Uprawnienia systemowe</strong> (internet, powiadomienia, wewnętrzny
+      magazyn danych) są używane wyłącznie do działania funkcji opisanych w aplikacji.
+      Dostęp do plików następuje tylko wtedy, gdy użytkownik sam wybierze import lub eksport.</li>
+</ul>
+
+<h2>3. Synchronizacja z serwerem</h2>
+<p>Jeśli użytkownik włączy synchronizację, aplikacja wysyła do wskazanego przez niego serwera
+<em>zaszyfrowane</em> rewizje notatek i obrazy. Deweloper aplikacji nie ma do tego serwera
+dostępu, nie odbiera kopii danych i nie może odszyfrować notatek. Zasady przetwarzania danych
+na takim serwerze określa jego operator.</p>
+
+<h2>4. Cele, podstawy prawne i okres przechowywania</h2>
+<ul>
+  <li><strong>Dane w aplikacji:</strong> przechowywane na urządzeniu do momentu usunięcia
+      notatki, wyczyszczenia kosza lub odinstalowania aplikacji. Nie są przesyłane do dewelopera.</li>
+  <li><strong>Korespondencja e-mail</strong> (np. zgłoszenie błędu): przetwarzana wyłącznie
+      w celu obsługi zgłoszenia — na podstawie prawnie uzasadnionego interesu
+      (art. 6 ust. 1 lit. f RODO). Przechowywana do zakończenia sprawy, nie dłużej niż 12 miesięcy.</li>
+</ul>
+
+<h2>5. Odbiorcy danych</h2>
+<p>Deweloper nie sprzedaje danych i nie udostępnia ich reklamodawcom. Dostawca hostingu tej
+strony (GitHub Pages) może przetwarzać techniczne logi dostępu zgodnie z własną polityką.
+Dane notatek nie są nikomu udostępniane, ponieważ deweloper ich nie posiada.</p>
+
+<h2>6. Prawa użytkownika</h2>
+<p>W zakresie danych, których administratorem jest deweloper (np. korespondencja e-mail),
+użytkownik ma prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania,
+przenoszenia danych oraz sprzeciwu, a także prawo do skargi do organu nadzorczego
+(Prezes Urzędu Ochrony Danych Osobowych w Polsce lub organ właściwy dla miejsca zamieszkania).
+Notatki usuwa się bezpośrednio w aplikacji.</p>
+
+<h2>7. Bezpieczeństwo</h2>
+<p>Notatki są szyfrowane nowoczesnym szyfrowaniem AEAD, a klucze pozostają na urządzeniu
+w systemowym magazynie kluczy. Aplikacja nie ma dostępu do serwerów dewelopera, bo ich nie używa.
+Utrata klucza chronionego notatnika oznacza brak możliwości odczytania jego treści — to celowa
+właściwość modelu end-to-end.</p>
+
+<h2>8. Dzieci</h2>
+<p>Aplikacja nie jest skierowana do dzieci i nie zbiera od nich danych.</p>
+
+<h2>9. Zmiany polityki</h2>
+<p>Istotne zmiany będą publikowane pod tym adresem wraz z nową datą wersji.</p>
+
+<h2>10. Kontakt</h2>
+<p>Pytania dotyczące prywatności: <span class="contact">[DO POTWIERDZENIA: adres e-mail]</span>.</p>
+
+<div class="lang" lang="en">
+<h1>Silique — Privacy Policy</h1>
+<div class="meta">Version 1.0 · effective 2026-12-07</div>
+
+<p>Silique is a private Markdown notes app: it encrypts notes on the device and does not
+require an account. This policy explains what data is processed and how.</p>
+
+<h2>1. Data controller</h2>
+<p>The controller for contact data and this page is Kamil Haniewicz, the developer of Silique.
+Contact: <span class="contact">[TO BE CONFIRMED: e-mail address]</span>.</p>
+<p>Notes are stored locally on the user's device; the developer has no access to them and is
+not their controller.</p>
+
+<h2>2. What the app processes</h2>
+<ul>
+  <li><strong>Notes, folders, images and settings</strong> — stored on the device in encrypted
+      form (end-to-end encryption; keys stay on the device, protected by the platform keystore:
+      Android Keystore, macOS Keychain, Windows DPAPI or Linux Secret Service). The developer
+      does not receive this data.</li>
+  <li><strong>Accounts and servers are optional.</strong> In the Google Play build the developer
+      does not operate a public account server. Synchronization only works with a server the
+      user supplies (for example their own); that server is operated by the user or another
+      party of their choosing.</li>
+  <li><strong>No ads and no tracking.</strong> The app contains no ads and no analytics or
+      tracking SDKs; it does not build profiles and does not report activity.</li>
+  <li><strong>System permissions</strong> (internet, notifications, app-private storage) are used
+      only for the features described in the app. File access happens only when the user
+      chooses to import or export.</li>
+</ul>
+
+<h2>3. Synchronization</h2>
+<p>If the user enables synchronization, the app sends <em>encrypted</em> note revisions and
+images to the server the user chose. The developer has no access to that server, receives no
+copy of the data and cannot decrypt the notes. The operator of that server decides how the
+data is processed there.</p>
+
+<h2>4. Purposes, legal bases and retention</h2>
+<ul>
+  <li><strong>Data in the app:</strong> kept on the device until the note is deleted, the trash
+      is emptied or the app is uninstalled. It is not sent to the developer.</li>
+  <li><strong>E-mail correspondence</strong> (for example a bug report): processed only to handle
+      the report, based on the legitimate interest (Art. 6(1)(f) GDPR), kept until the matter is
+      closed and no longer than 12 months.</li>
+</ul>
+
+<h2>5. Recipients</h2>
+<p>The developer does not sell or share data with advertisers. The hosting provider of this page
+(GitHub Pages) may process technical access logs under its own policy. Notes are not shared with
+anyone because the developer does not hold them.</p>
+
+<h2>6. Your rights</h2>
+<p>For data controlled by the developer (e-mail correspondence) you have the right of access,
+rectification, erasure, restriction, portability and objection, and the right to lodge a
+complaint with a supervisory authority (in Poland: the President of the Personal Data
+Protection Office). Notes can be deleted directly in the app.</p>
+
+<h2>7. Security</h2>
+<p>Notes are encrypted with modern AEAD encryption and the keys stay on the device in the
+platform keystore. The app does not use developer-operated servers. Losing the key of a
+protected vault means its content cannot be read — that is an intentional property of the
+end-to-end model.</p>
+
+<h2>8. Children</h2>
+<p>The app is not directed to children and does not collect data from them.</p>
+
+<h2>9. Changes</h2>
+<p>Material changes will be published at this address together with a new version date.</p>
+
+<h2>10. Contact</h2>
+<p>Privacy questions: <span class="contact">[TO BE CONFIRMED: e-mail address]</span>.</p>
+</div>
+</main>
+</body>
+</html>
