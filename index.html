@@ -26,7 +26,7 @@
 <main>
 <header>
   <h1>Silique — Polityka prywatności</h1>
-  <div class="meta">Wersja 1.3 · obowiązuje od 2026-12-07</div>
+  <div class="meta">Wersja 1.4 · obowiązuje od 2026-12-07</div>
 </header>
 
 <p>Silique to aplikacja do notatek Markdown. Działa lokalnie i nie wymaga konta:
@@ -45,16 +45,18 @@ i nie jest ich administratorem.</p>
       w prywatnym katalogu aplikacji, chronionym przez system (sandbox aplikacji).
       Deweloper nie otrzymuje tych danych.</li>
   <li><strong>Szyfrowanie lokalne.</strong> Treść każdej notatki (tytuł, treść, tagi, folder
-      i statusy) jest szyfrowana na urządzeniu szyfrowaniem AEAD. Klucz notatnika pozostaje
-      na urządzeniu, opakowany kluczem urządzenia w systemowym magazynie kluczy (Android
-      Keystore, macOS Keychain, Windows DPAPI, Linux Secret Service). Opcjonalne dodatkowe
-      hasło notatnika trzeba podać po restarcie; bez hasła klucz odblokowuje automatycznie
-      systemowy magazyn kluczy. Notatki ukryte i obrazy mają osobną, dodatkową warstwę
-      szyfrowania.</li>
+      i statusy) jest szyfrowana na urządzeniu szyfrowaniem AEAD. Klucz notatnika jest
+      opakowany kluczem instalacji; zależnie od trybu poświadczeń klucz instalacji jest
+      w systemowym magazynie kluczy (Android Keystore, macOS Keychain, Windows DPAPI, Linux
+      Secret Service) albo — w trybie lokalnym lub w starszych instalacjach — w prywatnym
+      pliku aplikacji (słabsza ochrona, nadal sandbox). Notatnik z dodatkowym hasłem
+      wyprowadza klucz z hasła (Argon2id) i nie zapisuje go na dysku. Obrazy są szyfrowane
+      tym samym kluczem notatnika; osobną warstwę hasłową mają wyłącznie notatki ukryte.</li>
   <li><strong>Brak jawnych kopii notatek.</strong> Aplikacja nie zapisuje jawnych plików
-      <code>.md</code> z notatkami. Kopie lustrzane zapisane przez starsze wersje są usuwane
-      przy pierwszym uruchomieniu nowej wersji, a jawne dokumenty z poprzednich wersji są
-      przepieczętowywane przy pierwszym odblokowaniu.</li>
+      <code>.md</code> z notatkami poza jawnym eksportem lub udostępnieniem, które sam
+      uruchomisz. Kopie lustrzane zapisane przez starsze wersje są usuwane przy pierwszym
+      uruchomieniu nowej wersji, a jawne dokumenty z poprzednich wersji są przepieczętowywane
+      przy pierwszym odblokowaniu.</li>
   <li><strong>Brak reklam i śledzenia.</strong> Aplikacja nie zawiera reklam, analityki ani
       zestawów SDK śledzących.</li>
 </ul>
@@ -97,10 +99,11 @@ danych, sprzeciwu oraz skargi do organu nadzorczego (w Polsce: Prezes Urzędu Oc
 Osobowych). Notatki usuwa się bezpośrednio w aplikacji.</p>
 
 <h2>8. Bezpieczeństwo</h2>
-<p>Treść notatek jest szyfrowana AEAD kluczem notatnika, który pozostaje na urządzeniu
-w systemowym magazynie kluczy; sam katalog aplikacji jest dodatkowo chroniony sandboxem.
-Synchronizacja jest szyfrowana end-to-end. Utrata hasła notatnika z dodatkowym hasłem oznacza
-brak możliwości odczytania jego treści — to celowa właściwość modelu szyfrowania.</p>
+<p>Treść notatek jest szyfrowana AEAD kluczem notatnika; klucz instalacji, którym jest
+opakowany, jest przechowywany w systemowym magazynie kluczy lub w prywatnym pliku aplikacji
+(tryb lokalny), a katalog aplikacji jest dodatkowo chroniony sandboxem. Synchronizacja jest
+szyfrowana end-to-end. Utrata hasła notatnika z dodatkowym hasłem oznacza brak możliwości
+odczytania jego treści — to celowa właściwość modelu szyfrowania.</p>
 
 <h2>9. Dzieci</h2>
 <p>Aplikacja nie jest skierowana do dzieci i nie zbiera od nich danych.</p>
@@ -113,7 +116,7 @@ brak możliwości odczytania jego treści — to celowa właściwość modelu sz
 
 <div class="lang" lang="en">
 <h1>Silique — Privacy Policy</h1>
-<div class="meta">Version 1.3 · effective 2026-12-07</div>
+<div class="meta">Version 1.4 · effective 2026-12-07</div>
 
 <p>Silique is a Markdown notes app. It works locally and needs no account: notes are stored on
 the device and server synchronization is optional. This policy describes exactly what is
@@ -131,15 +134,17 @@ controller.</p>
       private directory, protected by the operating system's app sandbox. The developer does not
       receive this data.</li>
   <li><strong>Local encryption.</strong> Every note's content (title, body, tags, folder and
-      flags) is encrypted on the device with AEAD encryption. The notebook key stays on the
-      device, wrapped by a device key in the platform keystore (Android Keystore, macOS Keychain,
-      Windows DPAPI, Linux Secret Service). An optional extra notebook password must be entered
-      after a restart; without one, the platform keystore unlocks the key automatically. Hidden
-      notes and images have their own additional encryption layer.</li>
+      flags) is encrypted on the device with AEAD encryption. The notebook key is wrapped by an
+      installation key; depending on the credential mode that installation key lives in the
+      platform keystore (Android Keystore, macOS Keychain, Windows DPAPI, Linux Secret Service)
+      or, in the local mode and in older installations, in the app's private file (weaker
+      protection, still sandboxed). A notebook with an extra password derives its key from the
+      password (Argon2id) and does not store it. Images are encrypted with the same notebook
+      key; only hidden notes have a separate password-protected layer.</li>
   <li><strong>No plaintext note copies.</strong> The app does not write plaintext <code>.md</code>
-      note files. Markdown mirror copies written by older versions are removed on the first start
-      of the new version, and plaintext documents from older versions are re-sealed on the first
-      unlock.</li>
+      note files except for an explicit export or share you start yourself. Markdown mirror copies
+      written by older versions are removed on the first start of the new version, and plaintext
+      documents from older versions are re-sealed on the first unlock.</li>
   <li><strong>No ads and no tracking.</strong> The app contains no ads, no analytics and no
       tracking SDKs.</li>
 </ul>
@@ -181,10 +186,11 @@ complaint with a supervisory authority (in Poland: the President of the Personal
 Protection Office). Notes can be deleted directly in the app.</p>
 
 <h2>8. Security</h2>
-<p>Note content is encrypted with AEAD under a notebook key that stays on the device in the
-platform keystore, and the app directory is additionally protected by the system sandbox.
-Synchronization is end-to-end encrypted. Losing the password of a password-protected notebook
-means its content cannot be read — an intentional property of the encryption model.</p>
+<p>Note content is encrypted with AEAD under a notebook key; the installation key that wraps it
+lives in the platform keystore or in the app's private file (local mode), and the app directory
+is additionally protected by the system sandbox. Synchronization is end-to-end encrypted.
+Losing the password of a password-protected notebook means its content cannot be read — an
+intentional property of the encryption model.</p>
 
 <h2>9. Children</h2>
 <p>The app is not directed to children and does not collect data from them.</p>
